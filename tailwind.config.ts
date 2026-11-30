@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import tailwindAnimate from "tailwindcss-animate";
 
 export default {
     darkMode: ["class"],
@@ -9,7 +10,23 @@ export default {
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			mono: ['var(--font-plex-mono)', 'ui-monospace', 'monospace'],
+  			display: ['var(--font-display)', 'var(--font-plex-mono)', 'sans-serif'],
+  		},
   		colors: {
+  			ui: {
+  				page: 'var(--ui-page)',
+  				dot: 'var(--ui-dot)',
+  				bezel: 'var(--ui-bezel)',
+  				bg: 'var(--ui-bg)',
+  				surface: 'var(--ui-surface)',
+  				fg: 'var(--ui-fg)',
+  				muted: 'var(--ui-muted)',
+  				line: 'var(--ui-line)',
+  				accent: 'var(--ui-accent)',
+  				spotify: '#1DB954',
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
@@ -80,5 +97,5 @@ export default {
   		}
   	}
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [tailwindAnimate],
 } satisfies Config;

@@ -146,3 +146,152 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   v2 — mini telemóvel. Tokens (tema escuro por omissão).
+   O tema é definido em <html data-theme> por um script inline
+   (ver src/components/phone/theme-script.tsx).
+------------------------------------------------------------------- */
+:root {
+  --ui-page: #100e0d;
+  --ui-dot: rgba(255, 255, 255, 0.09);
+  --ui-bezel: #050404;
+  --ui-bg: #1c1917;
+  --ui-surface: #292524;
+  --ui-fg: #f5f5f4;
+  --ui-muted: #a8a29e;
+  --ui-line: rgba(255, 255, 255, 0.08);
+  --ui-accent: #0071e3;
+}
+:root[data-theme="light"] {
+  --ui-page: #e9e9e5;
+  --ui-dot: rgba(0, 0, 0, 0.1);
+  --ui-bezel: #1d1d1f;
+  --ui-bg: #fbfbfa;
+  --ui-surface: #f0f0ed;
+  --ui-fg: #1d1d1f;
+  --ui-muted: #6e6e73;
+  --ui-line: rgba(0, 0, 0, 0.08);
+}
+
+@layer components {
+  .app-root {
+    font-family: var(--font-plex-mono), ui-monospace, monospace;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--ui-fg);
+    background-color: var(--ui-page);
+    background-image: radial-gradient(var(--ui-dot) 1px, transparent 1.2px);
+    background-size: 24px 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app-root ::selection {
+    background: color-mix(in srgb, var(--ui-accent) 35%, transparent);
+    color: var(--ui-fg);
+  }
+  .app-root :focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+  .app-caption {
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ui-muted);
+  }
+  .app-title {
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .app-row {
+    transition: background-color 0.2s;
+  }
+  .app-row:hover {
+    background-color: rgba(127, 127, 127, 0.08);
+  }
+  .app-pill {
+    display: flex;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--ui-fg);
+    color: var(--ui-bg);
+    font-weight: 500;
+    transition: opacity 0.2s;
+  }
+  .app-pill:hover {
+    opacity: 0.85;
+  }
+  .app-scroll {
+    scrollbar-width: none;
+  }
+  .app-scroll::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Barrinhas do Spotify */
+@keyframes app-eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.app-eq > span {
+  display: block;
+  width: 2px;
+  height: 10px;
+  border-radius: 1px;
+  background: #1db954;
+  transform-origin: bottom;
+  animation: app-eq 0.9s ease-in-out infinite;
+}
+.app-eq > span:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.app-eq > span:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+/* Transição entre ecrãs (~200ms) */
+@keyframes app-screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.app-screen-enter {
+  animation: app-screen-in 0.2s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-eq > span {
+    animation: none !important;
+    transform: scaleY(0.6);
+  }
+  .app-screen-enter {
+    animation: none !important;
+  }
+}
+
+/* O shell v2 controla o fundo; as páginas antigas (Now, Shop, Versions, Admin) mantêm o seu. */
+html:has(.app-root),
+html:has(.app-root) body {
+  background: var(--ui-page);
+}
+.app-root {
+  color-scheme: dark;
+}
+:root[data-theme="light"] .app-root {
+  color-scheme: light;
+}
