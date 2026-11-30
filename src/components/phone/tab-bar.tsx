@@ -1,10 +1,11 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import type { AppPathname } from "@/i18n/routing";
 import { Icon, type IconName } from "./icons";
 import { tabFor, type TabId } from "./nav-state";
+import { useAppRoute } from "./use-app-route";
 
 const TABS: { id: TabId; href: AppPathname; icon: IconName }[] = [
   { id: "home", href: "/", icon: "home" },
@@ -15,7 +16,7 @@ const TABS: { id: TabId; href: AppPathname; icon: IconName }[] = [
 
 export function TabBar() {
   const t = useTranslations("App.tabs");
-  const active = tabFor(usePathname());
+  const active = tabFor(useAppRoute().pathname);
 
   return (
     <nav

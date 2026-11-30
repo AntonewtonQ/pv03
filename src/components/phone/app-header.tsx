@@ -1,25 +1,24 @@
 "use client";
 
-import { useParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import type { AppPathname } from "@/i18n/routing";
 import { Icon } from "./icons";
 import { backFor } from "./nav-state";
 import { ThemeToggle } from "./theme";
+import { useAppRoute } from "./use-app-route";
 
 export function AppHeader() {
   const t = useTranslations("App");
   const locale = useLocale();
-  const pathname = usePathname() as AppPathname;
-  const params = useParams<{ slug?: string }>();
+  const { pathname, slug } = useAppRoute();
   const back = backFor(pathname);
   const other = locale === "pt" ? "en" : "pt";
 
   // Mesmo ecrã, outro idioma.
   const sameScreen =
     pathname === "/projects/[slug]"
-      ? { pathname: "/projects/[slug]" as const, params: { slug: params.slug ?? "" } }
+      ? { pathname: "/projects/[slug]" as const, params: { slug: slug ?? "" } }
       : (pathname as Exclude<AppPathname, "/projects/[slug]">);
 
   return (
