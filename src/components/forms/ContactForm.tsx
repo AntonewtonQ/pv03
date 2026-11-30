@@ -1,10 +1,11 @@
 "use client";
-import { Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 const emptyForm = { name: "", email: "", message: "", budget: "", website: "" };
+// 16px nos campos evita o zoom automático do iOS.
 const fieldClass =
-  "w-full rounded-sm border border-white/25 bg-[#0d0c09] px-4 py-3 text-base text-white placeholder:text-zinc-400 focus:border-orange-400";
+  "w-full rounded-xl border border-ui-line bg-ui-surface px-3.5 py-3 text-base text-ui-fg placeholder:text-ui-muted";
+const labelClass = "block text-xs text-ui-muted";
 export default function ContactForm() {
   const t = useTranslations("Contact.form");
   const contact = useTranslations("Contact");
@@ -62,148 +63,124 @@ export default function ContactForm() {
     }
   };
   return (
-    <section className="px-6 pb-12 pt-8 md:px-10 md:pb-16">
-      <div className="mx-auto max-w-6xl">
-        <form
-          onSubmit={handleSubmit}
-          className="max-w-3xl space-y-6"
-          aria-busy={status === "sending"}
-          aria-describedby="required-hint contact-privacy"
-        >
-          <p id="required-hint" className="text-sm text-zinc-400">
-            {t("requiredHint")}
-          </p>
+    <form
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-4"
+      aria-busy={status === "sending"}
+      aria-describedby="required-hint contact-privacy"
+    >
+      <p id="required-hint" className="m-0 text-xs text-ui-muted">
+        {t("requiredHint")}
+      </p>
+      <input
+        type="text"
+        name="website"
+        value={form.website}
+        onChange={handleChange}
+        tabIndex={-1}
+        autoComplete="off"
+        className="hidden"
+        aria-hidden="true"
+      />
+      <fieldset
+        disabled={status === "sending"}
+        className="m-0 flex flex-col gap-4 border-0 p-0 disabled:opacity-70"
+      >
+        <div className="flex flex-col gap-1.5">
+          <label className={labelClass} htmlFor="name">
+            {t("name")}
+          </label>
           <input
+            id="name"
             type="text"
-            name="website"
-            value={form.website}
+            name="name"
+            autoComplete="name"
+            value={form.name}
             onChange={handleChange}
-            tabIndex={-1}
-            autoComplete="off"
-            className="hidden"
-            aria-hidden="true"
+            placeholder={t("namePlaceholder")}
+            minLength={2}
+            maxLength={100}
+            required
+            className={fieldClass}
           />
-          <fieldset
-            disabled={status === "sending"}
-            className="space-y-6 disabled:opacity-70"
-          >
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div className="space-y-2">
-                <label className="block text-sm text-zinc-200" htmlFor="name">
-                  {t("name")}
-                </label>
-                <input
-                  id="name"
-                  type="text"
-                  name="name"
-                  autoComplete="name"
-                  value={form.name}
-                  onChange={handleChange}
-                  placeholder={t("namePlaceholder")}
-                  minLength={2}
-                  maxLength={100}
-                  required
-                  className={fieldClass}
-                />
-              </div>
-              <div className="space-y-2">
-                <label className="block text-sm text-zinc-200" htmlFor="email">
-                  {t("email")}
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  name="email"
-                  autoComplete="email"
-                  value={form.email}
-                  onChange={handleChange}
-                  placeholder={t("emailPlaceholder")}
-                  maxLength={160}
-                  required
-                  className={fieldClass}
-                />
-              </div>
-            </div>
-            <div className="space-y-2">
-              <label className="block text-sm text-zinc-200" htmlFor="message">
-                {t("message")}
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                value={form.message}
-                onChange={handleChange}
-                placeholder={t("messagePlaceholder")}
-                minLength={10}
-                maxLength={5000}
-                required
-                className={`${fieldClass} min-h-44 resize-y`}
-              />
-            </div>
-            <div className="max-w-md space-y-2">
-              <label className="block text-sm text-zinc-200" htmlFor="budget">
-                {t("budget")}
-              </label>
-              <input
-                id="budget"
-                type="text"
-                name="budget"
-                value={form.budget}
-                onChange={handleChange}
-                placeholder={t("budgetPlaceholder")}
-                maxLength={100}
-                aria-describedby="budget-hint"
-                className={fieldClass}
-              />
-              <p id="budget-hint" className="text-xs leading-6 text-zinc-400">
-                {t("budgetHint")}
-              </p>
-            </div>
-          </fieldset>
-          <p
-            id="contact-privacy"
-            className="max-w-2xl text-xs leading-6 text-zinc-400"
-          >
-            {contact("privacy")}
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label className={labelClass} htmlFor="email">
+            {t("email")}
+          </label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            autoComplete="email"
+            value={form.email}
+            onChange={handleChange}
+            placeholder={t("emailPlaceholder")}
+            maxLength={160}
+            required
+            className={fieldClass}
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label className={labelClass} htmlFor="message">
+            {t("message")}
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            value={form.message}
+            onChange={handleChange}
+            placeholder={t("messagePlaceholder")}
+            minLength={10}
+            maxLength={5000}
+            required
+            className={`${fieldClass} min-h-36 resize-y`}
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label className={labelClass} htmlFor="budget">
+            {t("budget")}
+          </label>
+          <input
+            id="budget"
+            type="text"
+            name="budget"
+            value={form.budget}
+            onChange={handleChange}
+            placeholder={t("budgetPlaceholder")}
+            maxLength={100}
+            aria-describedby="budget-hint"
+            className={fieldClass}
+          />
+          <p id="budget-hint" className="m-0 text-xs leading-[18px] text-ui-muted">
+            {t("budgetHint")}
           </p>
-          <button
-            type="submit"
-            disabled={
-              status === "sending" ||
-              status === "accepted" ||
-              status === "success"
-            }
-            className="primary-cta disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <Send size={18} aria-hidden="true" />
-            {status === "sending" ? t("sending") : t("submit")}
-          </button>
-          <div aria-live="polite" aria-atomic="true">
-            {status === "accepted" || status === "success" ? (
-              <p className="border border-orange-300/30 p-4 text-sm leading-7 text-orange-100">
-                {t(status)}
-              </p>
-            ) : null}
-          </div>
-          {status === "error" && (
-            <p
-              role="alert"
-              className="border border-amber-300/30 p-4 text-sm leading-7 text-amber-100"
-            >
-              {errorMessage}
-            </p>
-          )}
-          <p className="text-sm text-zinc-400">
-            {contact("channels.email")}:{" "}
-            <a
-              className="break-all text-zinc-200 underline underline-offset-4 hover:text-orange-300"
-              href="mailto:antonewtonquima@gmail.com"
-            >
-              antonewtonquima@gmail.com
-            </a>
+        </div>
+      </fieldset>
+      <p id="contact-privacy" className="m-0 text-xs leading-[18px] text-ui-muted">
+        {contact("privacy")}
+      </p>
+      <button
+        type="submit"
+        disabled={
+          status === "sending" || status === "accepted" || status === "success"
+        }
+        className="app-pill w-full border-0 font-[inherit] disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {status === "sending" ? t("sending") : t("submit")}
+      </button>
+      <div aria-live="polite" aria-atomic="true">
+        {status === "accepted" || status === "success" ? (
+          <p className="m-0 rounded-xl bg-ui-surface p-4 text-xs leading-[18px]">
+            {t(status)}
           </p>
-        </form>
+        ) : null}
       </div>
-    </section>
+      {status === "error" && (
+        <p role="alert" className="m-0 rounded-xl border border-ui-line bg-ui-surface p-4 text-xs leading-[18px]">
+          {errorMessage}
+        </p>
+      )}
+    </form>
   );
 }

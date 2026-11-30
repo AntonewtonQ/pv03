@@ -441,13 +441,163 @@
     ]
   },
   "SEO": {
-    "homeTitle": "Websites, aplicações web e Odoo",
-    "homeDescription": "Websites para negócios, aplicações web, sistemas de gestão e desenvolvimento Odoo. Antonewton Quima, em Luanda, para clientes e agências em diferentes países.",
-    "projectsTitle": "Projetos de desenvolvimento web",
-    "projectsDescription": "Explore os projetos pessoais de Antonewton Quima: Resto, Jogastop e Natura Lovers. Contexto, funcionalidades, participação e demonstrações públicas.",
-    "aboutTitle": "Sobre mim e o meu percurso",
-    "aboutDescription": "Conheça o percurso de Antonewton Quima em desenvolvimento web, Odoo e automação, a sua experiência profissional e formação.",
-    "contactTitle": "Pedir orçamento ou discutir um projeto",
-    "contactDescription": "Converse com Antonewton Quima sobre websites, aplicações, sistemas de gestão, Odoo ou colaboração freelance com agências."
+    "homeTitle": "Web e Odoo em Luanda",
+    "homeDescription": "Antonewton Quima — desenvolvedor web e Odoo em Luanda. Sites, aplicações web e sistemas de gestão para negócios.",
+    "projectsTitle": "Projetos",
+    "projectsDescription": "Kutala, Faturação eletrónica, Shopping Fortaleza, Illustra e projetos pessoais de Antonewton Quima.",
+    "servicesTitle": "Serviços",
+    "servicesDescription": "Sites para negócios, apps web e sistemas de gestão, módulos e integrações Odoo.",
+    "aboutTitle": "Sobre",
+    "aboutDescription": "Engenheiro de software em Luanda: Odoo 15–19, Python, React, TypeScript, Node.js e PostgreSQL.",
+    "setupTitle": "Setup",
+    "setupDescription": "A stack e as ferramentas com que Antonewton Quima trabalha no dia a dia.",
+    "contactTitle": "Contacto e orçamento",
+    "contactDescription": "Fale com Antonewton Quima sobre o seu site, app web, sistema de gestão ou projeto Odoo."
+  },
+  "App": {
+    "hud": {
+      "brand": "Antonewton::Quima",
+      "clock": "Luanda {time} · UTC+1",
+      "status": "Estado::disponível",
+      "version": "v2.0",
+      "coords": "08°50′S 13°14′E",
+      "madeIn": "Feito em Luanda",
+      "copyright": "© 2026"
+    },
+    "side": {
+      "caption": "Portfólio — 2026",
+      "intro": "Desenvolvedor web e Odoo em Luanda. Sites, aplicações web e sistemas de gestão para negócios.",
+      "selected": "Trabalho selecionado",
+      "hint": "Toque nas linhas ou no menu do telemóvel."
+    },
+    "header": {
+      "avatar": "Antonewton Quima — início",
+      "switchLanguage": "Mudar idioma para inglês",
+      "themeToDark": "Mudar para tema escuro",
+      "themeToLight": "Mudar para tema claro"
+    },
+    "tabs": {
+      "label": "Navegação principal",
+      "home": "Início",
+      "projects": "Projetos",
+      "about": "Sobre",
+      "contact": "Contacto"
+    },
+    "home": {
+      "kicker": "Web · Odoo · Python",
+      "location": "Luanda, Angola · remoto",
+      "buildingNow": "A construir agora",
+      "buildingTitle": "Illustra — faturação em Odoo 19",
+      "menu": {
+        "projects": "Projetos",
+        "projectsSub": "Trabalho recente",
+        "services": "Serviços",
+        "servicesSub": "Sites, apps e Odoo",
+        "about": "Sobre",
+        "aboutSub": "Percurso e experiência",
+        "contact": "Contacto",
+        "contactSub": "Vamos conversar",
+        "setup": "Setup",
+        "setupSub": "Stack e ferramentas",
+        "shop": "Loja",
+        "shopSub": "Em breve",
+        "shopBadge": "breve"
+      },
+      "quote": "Pedir orçamento ↗"
+    },
+    "spotify": {
+      "playing": "A ouvir agora · Spotify",
+      "lastPlayed": "Última ouvida · {ago}",
+      "shortPlaying": "A ouvir:",
+      "shortLast": "Última ouvida:",
+      "open": "Abrir {title} de {artist} no Spotify",
+      "justNow": "agora mesmo",
+      "progress": "Progresso da música"
+    },
+    "github": {
+      "title": "Atividade GitHub",
+      "total": "{count, plural, one {# contribuição} other {# contribuições}} em {year}",
+      "chart": "Mapa de contribuições no GitHub nas últimas 26 semanas"
+    },
+    "projects": {
+      "title": "Projetos",
+      "cover": "[capa — {name}]",
+      "meta": "{tag} · {year}"
+    },
+    "project": {
+      "year": "Ano",
+      "role": "Papel",
+      "kind": "Tipo",
+      "stack": "Stack",
+      "team": "Equipa",
+      "open": "Abrir projeto ↗",
+      "talk": "Falar sobre este projeto ↗"
+    },
+    "services": {
+      "title": "Serviços",
+      "items": [
+        {
+          "title": "Sites para negócios",
+          "desc": "Sites de empresas e serviços, campanhas, catálogos, formulários e contactos."
+        },
+        {
+          "title": "Apps web e sistemas de gestão",
+          "desc": "Dashboards, fluxos de trabalho, permissões, automação e ligação a serviços."
+        },
+        {
+          "title": "Odoo — módulos e integrações",
+          "desc": "Módulos à medida, relatórios, vistas, automação e integrações com APIs."
+        }
+      ],
+      "process": "Processo: 01 conversa inicial → 02 âmbito e proposta → 03 desenvolvimento → 04 revisão e entrega."
+    },
+    "about": {
+      "title": "Sobre",
+      "bio": "Engenheiro de software e finalista de Eng. Informática. Trabalho com Odoo 15–19, Python, React, TypeScript, Node.js e PostgreSQL — de módulos ERP e migrações a plataformas em produção.",
+      "note": "Aberto a trabalho remoto internacional. Português nativo · Inglês B2.",
+      "experience": "Percurso",
+      "jobs": [
+        {
+          "org": "ESPAES Group",
+          "role": "Odoo Developer (Python)",
+          "when": "abr 2026 —"
+        },
+        {
+          "org": "Illustra",
+          "role": "Fundador e dev",
+          "when": "2024 —"
+        },
+        {
+          "org": "Anda Africa",
+          "role": "Odoo Developer (Python)",
+          "when": "set 2025 – abr 2026"
+        },
+        {
+          "org": "Compllexus",
+          "role": "Odoo Developer (Python)",
+          "when": "jul – set 2025"
+        },
+        {
+          "org": "ISPTEC",
+          "role": "Eng. Informática · último ano",
+          "when": "2021 —"
+        }
+      ]
+    },
+    "setup": {
+      "title": "Setup",
+      "stack": "Stack",
+      "todo": "[Máquina, editor, ferramentas do dia a dia]"
+    },
+    "contact": {
+      "title": "Vamos conversar?",
+      "subtitle": "O que quer construir ou melhorar?",
+      "channels": "Canais",
+      "email": "Email",
+      "quote": "Pedir orçamento ↗",
+      "formTitle": "Pedido de orçamento",
+      "emailFallback": "Envie o seu pedido por email e respondo assim que possível.",
+      "external": "(abre noutro separador)"
+    }
   }
 }

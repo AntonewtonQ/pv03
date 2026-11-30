@@ -17,8 +17,8 @@ export default async function OpenGraphImage({
     (
       <div
         style={{
-          background: "#050505",
-          color: "#ffffff",
+          background: "#1C1917",
+          color: "#F5F5F4",
           display: "flex",
           flexDirection: "column",
           height: "100%",
@@ -35,10 +35,10 @@ export default async function OpenGraphImage({
             justifyContent: "space-between",
           }}
         >
-          <div style={{ color: "#fb923c", display: "flex", fontSize: 22 }}>
+          <div style={{ color: "#0071E3", display: "flex", fontSize: 22 }}>
             antonewton.xyz
           </div>
-          <div style={{ color: "#a1a1aa", display: "flex", fontSize: 20 }}>
+          <div style={{ color: "#A8A29E", display: "flex", fontSize: 20 }}>
             Luanda, Angola
           </div>
         </div>
@@ -57,7 +57,7 @@ export default async function OpenGraphImage({
           </div>
           <div
             style={{
-              color: "#a1a1aa",
+              color: "#A8A29E",
               display: "flex",
               fontSize: 30,
               marginTop: 26,
@@ -84,7 +84,7 @@ export default async function OpenGraphImage({
               ? "Luanda → Trabalho remoto internacional"
               : "Luanda → Working remotely across borders"}
           </span>
-          <span style={{ color: "#fb923c" }}>antonewton.xyz</span>
+          <span style={{ color: "#0071E3" }}>antonewton.xyz</span>
         </div>
       </div>
     ),

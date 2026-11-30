@@ -54,19 +54,65 @@ firestore.rules          Regras sugeridas para o Firestore
 
 ## Rotas
 
-```txt
-/pt
-/pt/about
-/pt/projects
-/pt/projects/[id]
-/pt/now
-/pt/shop
-/pt/contact
-/pt/versions
-/pt/admin
-```
+PT é o idioma por omissão (sem prefixo). EN vive em `/en/…` com caminhos em inglês.
+Configuração em `src/i18n/routing.ts` (`pathnames`).
 
-As mesmas rotas tambem existem em `/en`.
+| Ecrã (shell do telemóvel) | PT | EN |
+| --- | --- | --- |
+| Início | `/` | `/en` |
+| Projetos | `/projetos` | `/en/projects` |
+| Projeto | `/projetos/[slug]` | `/en/projects/[slug]` |
+| Serviços | `/servicos` | `/en/services` |
+| Sobre | `/sobre` | `/en/about` |
+| Setup | `/setup` | `/en/setup` |
+| Contacto | `/contacto` | `/en/contact` |
+
+Páginas antigas (layout próprio, inalteradas): `/now`, `/shop`, `/versions`, `/admin` (+ `/en/…`).
+
+Os URLs v1 (`/pt/about`, `/pt/projects/{idFirestore}`, …) têm redirecionamentos 301/308
+em `next.config.ts`.
+
+## v2 — mini telemóvel
+
+O portfólio funciona como uma app dentro de um telemóvel (desktop ≥ 860px); em
+ecrãs pequenos a app ocupa o ecrã inteiro.
+
+- Shell: `src/components/phone/` (HUD, colunas laterais, cabeçalho, tab bar, tema).
+- Ecrãs: `src/app/[locale]/(app)/…` — todos partilham `(app)/layout.tsx`.
+- Textos: namespace `App` em `messages/pt.json` e `messages/en.json`.
+- Projetos: `src/content/projects.ts` (ordem = ordem no site). Jogastop, Resto e
+  Natura Lovers continuam ligados ao Firestore (`legacyId`) para a capa e o link
+  geridos no Admin.
+- Tokens de cor: variáveis `--ui-*` em `src/app/globals.css` (escuro por omissão,
+  `html[data-theme="light"]`). Tailwind: `bg-ui-surface`, `text-ui-muted`, …
+- Fontes: `src/app/fonts.ts`. IBM Plex Mono em todo o site; a fonte de destaque é
+  exposta em `--font-display` (hoje Jost 700). Para usar a Norton Futuramic, trocar
+  só esse ficheiro por `next/font/local` com `variable: "--font-display"`.
+
+### Spotify (a ouvir agora / última ouvida)
+
+`GET /api/spotify` devolve só `{ isPlaying, title, artist, album, albumImageUrl,
+songUrl, progressMs, durationMs, playedAt }` (cache de 30s no servidor; o cliente
+faz polling a cada 30s e pára com o separador escondido). Se faltar configuração ou
+a API falhar responde 503 e o cartão não aparece.
+
+1. Criar uma app em <https://developer.spotify.com/dashboard> (Web API) com o
+   redirect URI `http://127.0.0.1:8888/callback`. A Spotify já não aceita
+   `localhost`; usar o endereço de loopback.
+2. Modo de desenvolvimento (regras de 2026): a conta dona da app tem de ter
+   **Premium**, e a conta que autoriza tem de estar em *User Management* (máx. 5).
+3. `SPOTIFY_CLIENT_ID=… SPOTIFY_CLIENT_SECRET=… node scripts/spotify-refresh-token.mjs`,
+   abrir o link e autorizar (scopes `user-read-currently-playing`,
+   `user-read-recently-played`).
+4. Guardar `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` e `SPOTIFY_REFRESH_TOKEN` no
+   `.env.local` e na Vercel. Nenhum token chega ao cliente.
+
+### Atividade GitHub
+
+`src/lib/github.ts` consulta a GraphQL API (`user(login: "AntonewtonQ")`) com
+`GITHUB_TOKEN` (fine-grained, sem permissões extra) e revalida 1×/dia. Mostra as
+últimas 26 semanas e o total de contribuições do ano corrente. Sem token, o cartão
+não aparece.
 
 ## Colecoes Firestore
 
@@ -311,7 +357,10 @@ O Vercel Web Analytics utiliza dados anonimizados e nao depende de cookies.
 npm run dev      # desenvolvimento
 npm run build    # build de producao
 npm run start    # servidor de producao
-npm run lint     # requer configuracao ESLint
+npm run lint       # ESLint (flat config)
+npm run typecheck  # tsc --noEmit
+node scripts/spotify-refresh-token.mjs   # obter SPOTIFY_REFRESH_TOKEN (uma vez)
+REVIEW_URL=http://localhost:3100 node scripts/screenshots-v2.mjs  # capturas v2
 ```
 
 ## Autor
