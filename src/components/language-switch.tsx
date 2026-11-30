@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "./ui/button";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import type { AppPathname } from "@/i18n/routing";
 
 type LanguageSwitchProps = {
   className?: string;
@@ -13,7 +14,8 @@ type LanguageSwitchProps = {
 const LanguageSwitch = ({ className }: LanguageSwitchProps) => {
   const locale = useLocale();
   const t = useTranslations("Menu");
-  const pathname = usePathname();
+  // Esta barra só existe nas páginas antigas (sem parâmetros dinâmicos).
+  const pathname = usePathname() as Exclude<AppPathname, "/projects/[slug]">;
   const router = useRouter();
   const nextLocale = locale === "en" ? "pt" : "en";
 

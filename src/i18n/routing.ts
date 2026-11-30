@@ -1,22 +1,30 @@
-//routing.ts
-// This file is used to configure the i18n routing for the application
-// and to provide the correct routing functions for the application.
-// It is used in the `src/app/[locale]/layout.tsx` file to provide the
-// correct routing functions to the application.
-// The `defineRouting` function is used to define the routing
-// configuration for the application
-// The `routing` object is used to configure the routing
-// for the application
-// The `locales` array is used to define the supported locales
-// The `defaultLocale` string is used to define the default locale
-// The `routing` object is used to configure the routing
-// for the application
-import {defineRouting} from 'next-intl/routing';
- 
+import { defineRouting } from "next-intl/routing";
+
+/**
+ * PT é o idioma por omissão e não leva prefixo (/sobre, /projetos).
+ * EN vive em /en/… com caminhos em inglês (/en/about, /en/projects).
+ * As chaves de `pathnames` são os caminhos internos (pastas em src/app/[locale]).
+ */
 export const routing = defineRouting({
-  // A list of all locales that are supported
-  locales: ['en', 'pt'],
- 
-  // Used when no locale matches
-  defaultLocale: 'en'
+  locales: ["pt", "en"],
+  defaultLocale: "pt",
+  localePrefix: "as-needed",
+  // `/` é sempre PT; o visitante muda para EN no toggle (o cookie guarda a escolha).
+  localeDetection: false,
+  pathnames: {
+    "/": "/",
+    "/projects": { pt: "/projetos", en: "/projects" },
+    "/projects/[slug]": { pt: "/projetos/[slug]", en: "/projects/[slug]" },
+    "/services": { pt: "/servicos", en: "/services" },
+    "/about": { pt: "/sobre", en: "/about" },
+    "/setup": "/setup",
+    "/contact": { pt: "/contacto", en: "/contact" },
+    "/now": "/now",
+    "/shop": "/shop",
+    "/versions": "/versions",
+    "/admin": "/admin",
+  },
 });
+
+export type Locale = (typeof routing.locales)[number];
+export type AppPathname = keyof typeof routing.pathnames;

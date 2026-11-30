@@ -1,5 +1,7 @@
+// Usado pelo cabeçalho das páginas antigas (Now, Shop, Versions, Admin).
 export const navLinks = [
-  { href: "/#services", labelKey: "serviceslink" },
+  { href: "/", labelKey: "homelink" },
+  { href: "/services", labelKey: "serviceslink" },
   { href: "/projects", labelKey: "projectslink" },
   { href: "/about", labelKey: "aboutlink" },
   { href: "/contact", labelKey: "contactlink" },

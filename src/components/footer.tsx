@@ -45,12 +45,12 @@ export default function Footer() {
             aria-label={t("footerNavigation")}
             className="flex flex-wrap items-center gap-x-5 gap-y-2"
           >
-            {[
+            {([
               { href: "/now", label: t("nowlink") },
               { href: "/shop", label: t("shoplink") },
               { href: "/versions", label: t("versionslink") },
               { href: "/admin", label: t("admin") },
-            ].map((link) => (
+            ] as const).map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
