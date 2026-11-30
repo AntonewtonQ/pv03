@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
-import { getProjectStory } from "@/lib/project-stories";
-import { getProject } from "@/lib/projects-server";
+import { getResolvedProject } from "@/lib/projects";
 
 export const alt = "Project by Antonewton Quima";
 export const size = {
@@ -40,32 +39,22 @@ const getSocialCover = async (coverUrl?: string) => {
 export default async function OpenGraphImage({
   params,
 }: {
-  params: Promise<{ id: string; locale: string }>;
+  params: Promise<{ slug: string; locale: string }>;
 }) {
-  const { id, locale } = await params;
-  const project = await getProject(id);
-  const story = getProjectStory(id, locale);
-  const cover = await getSocialCover(project?.cover);
-  const label = story
-    ? locale === "pt"
-      ? "Projeto pessoal"
-      : "Personal project"
-    : locale === "pt"
-      ? "Projeto"
-      : "Project";
-  const fallbackName =
-    locale === "pt" ? "Projeto do portfólio" : "Portfolio project";
-  const fallbackDescription =
-    locale === "pt"
-      ? "Produto digital e experiência web."
-      : "Digital product and web experience.";
+  const { slug, locale } = await params;
+  const project = await getResolvedProject(slug);
+  const l = locale === "en" ? "en" : "pt";
+  const cover = await getSocialCover(project?.cover ?? undefined);
+  const label = project ? `${project.tag[l]} · ${project.year}` : "";
+  const fallbackName = l === "pt" ? "Projeto do portfólio" : "Portfolio project";
+  const description = project?.desc[l] ?? "";
 
   return new ImageResponse(
     (
       <div
         style={{
-          background: "#050505",
-          color: "#ffffff",
+          background: "#1C1917",
+          color: "#F5F5F4",
           display: "flex",
           height: "100%",
           width: "100%",
@@ -84,7 +73,7 @@ export default async function OpenGraphImage({
         >
           <div
             style={{
-              color: "#fb923c",
+              color: "#0071E3",
               display: "flex",
               fontSize: 20,
               textTransform: "uppercase",
@@ -106,12 +95,12 @@ export default async function OpenGraphImage({
             </div>
             <div
               style={{
-                color: "#a1a1aa",
+                color: "#A8A29E",
                 fontSize: 22,
                 lineHeight: 1.4,
               }}
             >
-              {story?.summary || project?.description || fallbackDescription}
+              {description}
             </div>
           </div>
 
@@ -123,8 +112,8 @@ export default async function OpenGraphImage({
               justifyContent: "space-between",
             }}
           >
-            <span>{project?.year || "antonewton.xyz"}</span>
-            <span style={{ color: "#fb923c" }}>antonewton.xyz</span>
+            <span>{project?.kind[l] ?? ""}</span>
+            <span style={{ color: "#0071E3" }}>antonewton.xyz</span>
           </div>
         </div>
 
@@ -153,7 +142,7 @@ export default async function OpenGraphImage({
                 alignItems: "center",
                 border: "1px solid rgba(255,255,255,0.16)",
                 borderRadius: 8,
-                color: "#fb923c",
+                color: "#0071E3",
                 display: "flex",
                 fontSize: 60,
                 fontWeight: 800,
@@ -162,7 +151,7 @@ export default async function OpenGraphImage({
                 width: "100%",
               }}
             >
-              aq
+              {project?.name ?? "AQ"}
             </div>
           )}
         </div>
