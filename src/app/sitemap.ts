@@ -1,41 +1,43 @@
 import type { MetadataRoute } from "next";
-import { getProjects } from "@/lib/projects-server";
+import { projects } from "@/content/projects";
+import { getPathname } from "@/i18n/navigation";
+import { routing, type Locale } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site";
 
-const locales = ["en", "pt"] as const;
-const staticRoutes = ["", "/about", "/projects", "/now", "/shop", "/contact"];
+type Href = Parameters<typeof getPathname>[0]["href"];
 
-export const dynamic = "force-dynamic";
+const url = (locale: Locale, href: Href) =>
+  `${SITE_URL}${getPathname({ locale, href })}`.replace(/\/$/, "") || SITE_URL;
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const projects = await getProjects();
-  const staticEntries = locales.flatMap((locale) =>
-    staticRoutes.map((route) => ({
-      url: `${SITE_URL}/${locale}${route}`,
-      alternates: {
-        languages: {
-          en: `${SITE_URL}/en${route}`,
-          pt: `${SITE_URL}/pt${route}`,
-        },
-      },
-      changeFrequency:
-        route === "" ? ("weekly" as const) : ("monthly" as const),
-      priority: route === "" ? 1 : route === "/projects" ? 0.9 : 0.7,
-    })),
-  );
-  const projectEntries = locales.flatMap((locale) =>
-    projects.map((project) => ({
-      url: `${SITE_URL}/${locale}/projects/${project.id}`,
-      alternates: {
-        languages: {
-          en: `${SITE_URL}/en/projects/${project.id}`,
-          pt: `${SITE_URL}/pt/projects/${project.id}`,
-        },
-      },
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-  );
+const entry = (
+  href: Href,
+  priority: number,
+  changeFrequency: "weekly" | "monthly",
+): MetadataRoute.Sitemap =>
+  routing.locales.map((locale) => ({
+    url: url(locale, href),
+    changeFrequency,
+    priority,
+    alternates: {
+      languages: Object.fromEntries(
+        routing.locales.map((l) => [l === "pt" ? "pt-AO" : "en", url(l, href)]),
+      ),
+    },
+  }));
 
-  return [...staticEntries, ...projectEntries];
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    ...entry("/", 1, "weekly"),
+    ...entry("/projects", 0.9, "monthly"),
+    ...projects.flatMap((project) =>
+      entry({ pathname: "/projects/[slug]", params: { slug: project.slug } }, 0.8, "monthly"),
+    ),
+    ...entry("/services", 0.8, "monthly"),
+    ...entry("/about", 0.7, "monthly"),
+    ...entry("/contact", 0.7, "monthly"),
+    ...entry("/setup", 0.5, "monthly"),
+    ...entry("/now", 0.5, "weekly"),
+    ...entry("/shop", 0.4, "monthly"),
+    ...entry("/versions", 0.3, "monthly"),
+  ];
 }
