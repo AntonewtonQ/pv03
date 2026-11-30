@@ -6,6 +6,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { PresentationModeProvider } from "@/components/presentation-mode";
 import { SITE_URL } from "@/lib/site";
+import { themeInitScript } from "@/components/phone/theme-script";
+import { display, plexMono } from "../fonts";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -18,6 +20,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -26,8 +32,8 @@ export async function generateMetadata({
   const { locale } = await params;
   const description =
     locale === "pt"
-      ? "Websites, aplicações web, sistemas de gestão e Odoo. Antonewton Quima, em Luanda, trabalha remotamente com negócios e agências."
-      : "Business websites, web apps, management systems and Odoo. Antonewton Quima works remotely from Luanda with businesses and agencies.";
+      ? "Desenvolvedor web e Odoo em Luanda. Sites, aplicações web e sistemas de gestão para negócios."
+      : "Web and Odoo developer in Luanda. Websites, web apps and management systems for businesses.";
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -82,9 +88,15 @@ export default async function LocaleLayout({
   }
 
   return (
-    <html lang={locale}>
+    <html
+      lang={locale === "pt" ? "pt-AO" : "en"}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-background text-white antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${plexMono.variable} ${display.variable} bg-background text-white antialiased`}
       >
         <NextIntlClientProvider>
           <PresentationModeProvider>{children}</PresentationModeProvider>
