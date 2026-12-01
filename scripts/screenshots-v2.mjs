@@ -22,8 +22,13 @@ const screens = [
   { name: "inicio", path: "/" },
   { name: "projetos", path: "/projetos" },
   { name: "projeto", path: "/projetos/shopping-fortaleza" },
+  { name: "servicos", path: "/servicos" },
   { name: "sobre", path: "/sobre" },
+  { name: "setup", path: "/setup" },
   { name: "contacto", path: "/contacto" },
+  { name: "loja", path: "/shop" },
+  { name: "versoes", path: "/versions" },
+  { name: "agora", path: "/now" },
   { name: "en-home", path: "/en" },
 ];
 

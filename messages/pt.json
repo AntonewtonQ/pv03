@@ -452,7 +452,13 @@
     "setupTitle": "Setup",
     "setupDescription": "A stack e as ferramentas com que Antonewton Quima trabalha no dia a dia.",
     "contactTitle": "Contacto e orçamento",
-    "contactDescription": "Fale com Antonewton Quima sobre o seu site, app web, sistema de gestão ou projeto Odoo."
+    "contactDescription": "Fale com Antonewton Quima sobre o seu site, app web, sistema de gestão ou projeto Odoo.",
+    "shopTitle": "Loja",
+    "shopDescription": "T-shirts inspiradas em programação, ferramentas e cultura tech. Pedidos pelo WhatsApp, entrega em Luanda a combinar.",
+    "versionsTitle": "Versões",
+    "versionsDescription": "O histórico do portfólio de Antonewton Quima: as principais mudanças de cada versão.",
+    "nowTitle": "Agora",
+    "nowDescription": "O que Antonewton Quima está a fazer agora: foco atual, o que está a construir e o que está a aprender."
   },
   "App": {
     "hud": {
@@ -500,8 +506,9 @@
         "setup": "Setup",
         "setupSub": "Stack e ferramentas",
         "shop": "Loja",
-        "shopSub": "Em breve",
-        "shopBadge": "breve"
+        "shopSub": "T-shirts tech",
+        "now": "Agora",
+        "nowSub": "Foco e o que estou a construir"
       },
       "quote": "Pedir orçamento ↗"
     },
