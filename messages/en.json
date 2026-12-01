@@ -452,7 +452,11 @@
     "setupTitle": "Setup",
     "setupDescription": "The stack and tools Antonewton Quima uses every day.",
     "contactTitle": "Contact and quotes",
-    "contactDescription": "Talk to Antonewton Quima about your website, web app, management system or Odoo project."
+    "contactDescription": "Talk to Antonewton Quima about your website, web app, management system or Odoo project.",
+    "shopTitle": "Shop",
+    "shopDescription": "T-shirts inspired by programming, tools and tech culture. Orders via WhatsApp, delivery in Luanda by arrangement.",
+    "versionsTitle": "Versions",
+    "versionsDescription": "Antonewton Quima's portfolio history: the main changes in each version."
   },
   "App": {
     "hud": {
@@ -500,8 +504,7 @@
         "setup": "Setup",
         "setupSub": "Stack and tools",
         "shop": "Shop",
-        "shopSub": "Coming soon",
-        "shopBadge": "soon"
+        "shopSub": "Tech t-shirts"
       },
       "quote": "Request a quote ↗"
     },

@@ -20,7 +20,7 @@ export const alternatesFor = (locale: string, href: Href) => ({
   },
 });
 
-type Page = "home" | "projects" | "services" | "about" | "setup" | "contact";
+type Page = "home" | "projects" | "services" | "about" | "setup" | "contact" | "shop" | "versions";
 const HREF: Record<Page, Exclude<AppPathname, "/projects/[slug]">> = {
   home: "/",
   projects: "/projects",
@@ -28,6 +28,8 @@ const HREF: Record<Page, Exclude<AppPathname, "/projects/[slug]">> = {
   about: "/about",
   setup: "/setup",
   contact: "/contact",
+  shop: "/shop",
+  versions: "/versions",
 };
 
 export async function pageMetadata(locale: string, page: Page): Promise<Metadata> {

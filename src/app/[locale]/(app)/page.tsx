@@ -13,13 +13,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata((await params).locale, "home");
 }
 
-const MENU: { key: string; href: Exclude<AppPathname, "/projects/[slug]">; icon: IconName; badge?: "count" | "soon" }[] = [
-  { key: "projects", href: "/projects", icon: "grid", badge: "count" },
+const MENU: { key: string; href: Exclude<AppPathname, "/projects/[slug]">; icon: IconName; count?: boolean }[] = [
+  { key: "projects", href: "/projects", icon: "grid", count: true },
   { key: "services", href: "/services", icon: "code" },
   { key: "about", href: "/about", icon: "user" },
   { key: "contact", href: "/contact", icon: "chat" },
   { key: "setup", href: "/setup", icon: "spark" },
-  { key: "shop", href: "/shop", icon: "bag", badge: "soon" },
+  { key: "shop", href: "/shop", icon: "bag" },
 ];
 
 export default async function HomeScreen({ params }: { params: Promise<{ locale: string }> }) {
@@ -66,9 +66,9 @@ export default async function HomeScreen({ params }: { params: Promise<{ locale:
                     {t(`menu.${item.key}Sub`)}
                   </span>
                 </span>
-                {item.badge ? (
+                {item.count ? (
                   <span className="text-xs text-ui-muted">
-                    {item.badge === "count" ? projects.length : t("menu.shopBadge")}
+                    {projects.length}
                   </span>
                 ) : null}
               </Link>
