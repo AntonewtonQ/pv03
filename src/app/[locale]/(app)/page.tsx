@@ -18,6 +18,7 @@ const MENU: { key: string; href: Exclude<AppPathname, "/projects/[slug]">; icon:
   { key: "services", href: "/services", icon: "code" },
   { key: "about", href: "/about", icon: "user" },
   { key: "contact", href: "/contact", icon: "chat" },
+  { key: "now", href: "/now", icon: "clock" },
   { key: "setup", href: "/setup", icon: "spark" },
   { key: "shop", href: "/shop", icon: "bag" },
 ];

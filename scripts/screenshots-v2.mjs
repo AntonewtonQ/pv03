@@ -28,6 +28,7 @@ const screens = [
   { name: "contacto", path: "/contacto" },
   { name: "loja", path: "/shop" },
   { name: "versoes", path: "/versions" },
+  { name: "agora", path: "/now" },
   { name: "en-home", path: "/en" },
 ];
 

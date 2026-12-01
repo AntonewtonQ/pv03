@@ -456,7 +456,9 @@
     "shopTitle": "Shop",
     "shopDescription": "T-shirts inspired by programming, tools and tech culture. Orders via WhatsApp, delivery in Luanda by arrangement.",
     "versionsTitle": "Versions",
-    "versionsDescription": "Antonewton Quima's portfolio history: the main changes in each version."
+    "versionsDescription": "Antonewton Quima's portfolio history: the main changes in each version.",
+    "nowTitle": "Now",
+    "nowDescription": "What Antonewton Quima is doing now: current focus, what he is building and what he is learning."
   },
   "App": {
     "hud": {
@@ -504,7 +506,9 @@
         "setup": "Setup",
         "setupSub": "Stack and tools",
         "shop": "Shop",
-        "shopSub": "Tech t-shirts"
+        "shopSub": "Tech t-shirts",
+        "now": "Now",
+        "nowSub": "Focus and what I am building"
       },
       "quote": "Request a quote ↗"
     },
